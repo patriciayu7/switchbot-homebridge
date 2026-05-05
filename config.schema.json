@@ -1,0 +1,74 @@
+{
+  "pluginAlias": "SwitchBotBot",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Minimal SwitchBot **Bot**-only plugin. Requires a SwitchBot Hub (e.g. Hub Mini) and an API token + secret from the SwitchBot app (Profile → Preferences → Developer Options).",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Platform Name",
+        "type": "string",
+        "default": "SwitchBot Bot",
+        "required": true
+      },
+      "token": {
+        "title": "API Token",
+        "type": "string",
+        "required": true
+      },
+      "secret": {
+        "title": "Client Secret",
+        "type": "string",
+        "required": true
+      },
+      "pollInterval": {
+        "title": "Status poll interval (seconds)",
+        "type": "integer",
+        "default": 60,
+        "minimum": 0,
+        "description": "How often to refresh device state. Set to 0 to disable polling. SwitchBot has a daily API call quota, so don't poll too aggressively."
+      },
+      "pressResetMs": {
+        "title": "Press-mode reset (ms)",
+        "type": "integer",
+        "default": 1000,
+        "minimum": 100,
+        "description": "For Bots in Press Mode, the HomeKit switch will flip back to OFF this many ms after being turned ON."
+      },
+      "devices": {
+        "title": "Per-device overrides (optional)",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "deviceId": {
+              "title": "Device ID",
+              "type": "string",
+              "required": true
+            },
+            "name": {
+              "title": "Override name",
+              "type": "string"
+            },
+            "mode": {
+              "title": "Mode",
+              "type": "string",
+              "oneOf": [
+                { "title": "Auto-detect from device", "enum": ["auto"] },
+                { "title": "Press (momentary)", "enum": ["press"] },
+                { "title": "Switch (stateful on/off)", "enum": ["switch"] }
+              ],
+              "default": "auto"
+            },
+            "hidden": {
+              "title": "Hide this device",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

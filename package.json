@@ -1,0 +1,20 @@
+{
+  "name": "homebridge-switchbot-bot",
+  "displayName": "SwitchBot Bot",
+  "version": "1.0.0",
+  "description": "Minimal Homebridge plugin for SwitchBot Bot devices via the SwitchBot Cloud API (Hub required).",
+  "main": "index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18",
+    "homebridge": "^1.6.0 || ^2.0.0"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "switchbot",
+    "bot"
+  ],
+  "scripts": {
+    "test": "node -e \"require('./index.js'); console.log('loaded ok')\""
+  }
+}
